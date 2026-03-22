@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="hero">
+
+<h1>Market Basket Analysis Dashboard</h1>
+
+<p>
+Upload your transaction dataset and discover product relationships
+using Apriori Algorithm.
+</p>
+
+</div>
+
+
+
+<div class="grid">
+
+<div class="small-card">
+<h3>⚡ Fast Analysis</h3>
+</div>
+
+<div class="small-card">
+<h3>📊 Charts</h3>
+</div>
+
+<div class="small-card">
+<h3>🧠 Recommendation</h3>
+</div>
+
+<div class="small-card">
+<h3>⬇ Download</h3>
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Upload Dataset</h2>
+
+<form action="/analyze"
+method="post"
+enctype="multipart/form-data"
+onsubmit="load()">
+
+<input type="file"
+name="file"
+required>
+
+<br><br>
+
+Support
+
+<br>
+
+<input type="range"
+name="support"
+min="0.1"
+max="0.9"
+step="0.1"
+value="0.2">
+
+<br><br>
+
+Confidence
+
+<br>
+
+<input type="range"
+name="confidence"
+min="0.1"
+max="0.9"
+step="0.1"
+value="0.5">
+
+<br><br>
+
+<button>Run Analysis</button>
+
+</form>
+
+<div class="loader"
+id="loader"></div>
+
+</div>
+
+
+
+<script>
+
+function load(){
+
+document.getElementById("loader").style.display="block";
+
+}
+
+</script>
+
+
+
+{% endblock %}

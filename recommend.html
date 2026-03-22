@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Recommendation Tool</h1>
+
+<p>
+Enter a product to find related products.
+</p>
+
+
+<div class="card">
+
+<input id="p" placeholder="Enter product">
+
+<button onclick="rec()">Find</button>
+
+<p id="out"></p>
+
+</div>
+
+
+<script>
+
+var rules={{rules|tojson|safe}}
+
+function rec(){
+
+let p=document.getElementById("p").value
+
+let out=""
+
+for(let i=0;i<rules.length;i++){
+
+if(rules[i].A.includes(p)){
+
+out+=rules[i].B+" "
+
+}
+
+}
+
+document.getElementById("out").innerText=out
+
+}
+
+</script>
+
+{% endblock %}

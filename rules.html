@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Association Rules</h1>
+
+<p>
+Rules show relationship between products.
+Lift > 1 means strong relation.
+</p>
+
+
+<div class="card">
+
+<p>Total rules: {{rules|length}}</p>
+
+</div>
+
+
+<div class="card">
+
+<table>
+
+<tr>
+<th>A</th>
+<th>B</th>
+<th>Support</th>
+<th>Confidence</th>
+<th>Lift</th>
+</tr>
+
+{% for r in rules %}
+
+<tr>
+<td>{{r.A}}</td>
+<td>{{r.B}}</td>
+<td>{{r.support}}</td>
+<td>{{r.confidence}}</td>
+<td>{{r.lift}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

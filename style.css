@@ -1,0 +1,119 @@
+body{
+margin:0;
+font-family:Segoe UI, sans-serif;
+background:linear-gradient(135deg,#020617,#0f172a);
+color:white;
+transition:0.3s;
+}
+
+/* LIGHT MODE */
+
+.light{
+background:#f1f5f9;
+color:black;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+align-items:center;
+gap:15px;
+padding:10px 20px;
+background:rgba(0,0,0,0.5);
+backdrop-filter:blur(10px);
+}
+
+.logo{
+width:40px;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+/* HERO */
+
+.hero{
+padding:40px;
+background:linear-gradient(90deg,#1e293b,#020617);
+border-radius:10px;
+margin-bottom:20px;
+}
+
+/* GRID */
+
+.grid{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+/* CARD */
+
+.card{
+background:rgba(30,41,59,0.8);
+padding:20px;
+border-radius:12px;
+box-shadow:0 0 10px black;
+margin-top:20px;
+animation:fade 1s;
+}
+
+.small-card{
+width:200px;
+background:#020617;
+padding:15px;
+border-radius:10px;
+transition:0.3s;
+}
+
+.small-card:hover{
+transform:scale(1.05);
+background:#1e293b;
+}
+
+/* BUTTON */
+
+button{
+background:#22c55e;
+border:none;
+padding:10px;
+border-radius:6px;
+color:white;
+cursor:pointer;
+}
+
+/* FOOTER */
+
+.footer{
+margin-top:40px;
+padding:10px;
+text-align:center;
+background:#020617;
+}
+
+/* LOADING */
+
+.loader{
+border:5px solid #ccc;
+border-top:5px solid #22c55e;
+border-radius:50%;
+width:40px;
+height:40px;
+animation:spin 1s linear infinite;
+margin:auto;
+display:none;
+}
+
+@keyframes spin{
+0%{transform:rotate(0)}
+100%{transform:rotate(360deg)}
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}

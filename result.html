@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Analytics Dashboard</h2>
+
+<p>
+Support = {{support}} |
+Confidence = {{confidence}} |
+Rules = {{rules_count}}
+</p>
+
+
+<div class="grid">
+
+<div class="small-card">
+<h3>Transactions</h3>
+<h2>{{total}}</h2>
+</div>
+
+<div class="small-card">
+<h3>Products</h3>
+<h2>{{labels|length}}</h2>
+</div>
+
+<div class="small-card">
+<h3>Rules</h3>
+<h2>{{rules_count}}</h2>
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Top Products</h3>
+
+<table>
+
+<tr>
+<th>Product</th>
+<th>Count</th>
+</tr>
+
+{% for i in range(labels|length) %}
+
+<tr>
+<td>{{labels[i]}}</td>
+<td>{{values[i]}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Frequent Itemsets</h3>
+
+<table>
+
+<tr>
+<th>Items</th>
+<th>Support</th>
+</tr>
+
+{% for i in itemsets %}
+
+<tr>
+<td>{{i.items}}</td>
+<td>{{i.support}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Top Rules (Lift)</h3>
+
+<table>
+
+<tr>
+<th>A</th>
+<th>B</th>
+<th>Lift</th>
+</tr>
+
+{% for r in top_rules %}
+
+<tr>
+<td>{{r.A}}</td>
+<td>{{r.B}}</td>
+<td>{{r.lift}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Rule Chart</h3>
+
+<canvas id="chart"></canvas>
+
+</div>
+
+
+<script>
+
+var labels = {{labels|tojson|safe}};
+var values = {{values|tojson|safe}};
+
+new Chart(
+document.getElementById("chart"),
+{
+type:"bar",
+data:{
+labels:labels,
+datasets:[
+{
+label:"Count",
+data:values
+}
+]
+}
+}
+);
+
+</script>
+
+
+
+<div class="card">
+
+<h3>Recommendation Tool</h3>
+
+<input id="p" placeholder="Enter product">
+
+<button onclick="rec()">Recommend</button>
+
+<p id="out"></p>
+
+</div>
+
+
+<script>
+
+var rules = {{results|tojson|safe}};
+
+function rec(){
+
+let p = document.getElementById("p").value;
+
+let out="";
+
+for(let i=0;i<rules.length;i++){
+
+if(rules[i].A.includes(p)){
+
+out+=rules[i].B+" ";
+
+}
+
+}
+
+document.getElementById("out").innerText=out;
+
+}
+
+</script>
+
+
+
+<div class="card">
+
+<h3>All Rules</h3>
+
+<a href="/download">
+<button>Download CSV</button>
+</a>
+
+<table>
+
+<tr>
+<th>A</th>
+<th>B</th>
+<th>Support</th>
+<th>Confidence</th>
+<th>Lift</th>
+</tr>
+
+{% for r in results %}
+
+<tr>
+<td>{{r.A}}</td>
+<td>{{r.B}}</td>
+<td>{{r.support}}</td>
+<td>{{r.confidence}}</td>
+<td>{{r.lift}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+
+{% endblock %}

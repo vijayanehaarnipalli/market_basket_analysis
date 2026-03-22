@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<p>
+This page shows summary of uploaded transaction data.
+</p>
+
+
+<div class="grid">
+
+<div class="small-card">
+<h3>Total Transactions</h3>
+<h2>{{total}}</h2>
+</div>
+
+<div class="small-card">
+<h3>Total Products</h3>
+<h2>{{labels|length}}</h2>
+</div>
+
+<div class="small-card">
+<h3>Total Rules</h3>
+<h2>{{rules}}</h2>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h3>Product Frequency Chart</h3>
+
+<canvas id="c"></canvas>
+
+</div>
+
+
+<script>
+
+var labels={{labels|tojson|safe}}
+var values={{values|tojson|safe}}
+
+new Chart(
+document.getElementById("c"),
+{
+type:"bar",
+data:{
+labels:labels,
+datasets:[
+{
+label:"Count",
+data:values
+}
+]
+}
+}
+)
+
+</script>
+
+{% endblock %}

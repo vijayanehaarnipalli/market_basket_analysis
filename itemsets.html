@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Frequent Itemsets</h1>
+
+<p>
+Frequent itemsets are groups of products that appear together.
+</p>
+
+
+<div class="card">
+
+<p>Total itemsets: {{itemsets|length}}</p>
+
+</div>
+
+
+<div class="card">
+
+<table>
+
+<tr>
+<th>Items</th>
+<th>Support</th>
+</tr>
+
+{% for i in itemsets %}
+
+<tr>
+<td>{{i.items}}</td>
+<td>{{i.support}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}
